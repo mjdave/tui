@@ -210,53 +210,69 @@ tui::ref TuiRef::loadBinaryString(const char* inputString, int* currentOffset, c
             if(inputString[(*currentOffset)] == Tui_binary_type_NUMBER_8_SET)
             {
                 (*currentOffset)++;
-                while(inputString[(*currentOffset)] != Tui_binary_type_END_MARKER)
+                
+                uint32_t valueCount;
+                memcpy(&valueCount, &inputString[(*currentOffset)], 4);
+                (*currentOffset)+=4;
+                
+                for(int i = 0; i < valueCount; i++)
                 {
                     uint8_t value;
                     memcpy(&value, &inputString[(*currentOffset)], sizeof(value));
                     (*currentOffset)+=sizeof(value);
                     table->set8.insert(value);
                 }
-                (*currentOffset)++;
             }
             
             if(inputString[(*currentOffset)] == Tui_binary_type_NUMBER_16_SET)
             {
                 (*currentOffset)++;
-                while(inputString[(*currentOffset)] != Tui_binary_type_END_MARKER)
+                
+                uint32_t valueCount;
+                memcpy(&valueCount, &inputString[(*currentOffset)], 4);
+                (*currentOffset)+=4;
+                
+                for(int i = 0; i < valueCount; i++)
                 {
                     uint16_t value;
                     memcpy(&value, &inputString[(*currentOffset)], sizeof(value));
                     (*currentOffset)+=sizeof(value);
                     table->set16.insert(value);
                 }
-                (*currentOffset)++;
             }
             
             if(inputString[(*currentOffset)] == Tui_binary_type_NUMBER_32_SET)
             {
                 (*currentOffset)++;
-                while(inputString[(*currentOffset)] != Tui_binary_type_END_MARKER)
+                
+                uint32_t valueCount;
+                memcpy(&valueCount, &inputString[(*currentOffset)], 4);
+                (*currentOffset)+=4;
+                
+                for(int i = 0; i < valueCount; i++)
                 {
                     uint32_t value;
                     memcpy(&value, &inputString[(*currentOffset)], sizeof(value));
                     (*currentOffset)+=sizeof(value);
                     table->set32.insert(value);
                 }
-                (*currentOffset)++;
             }
             
             if(inputString[(*currentOffset)] == Tui_binary_type_NUMBER_64_SET)
             {
                 (*currentOffset)++;
-                while(inputString[(*currentOffset)] != Tui_binary_type_END_MARKER)
+                
+                uint32_t valueCount;
+                memcpy(&valueCount, &inputString[(*currentOffset)], 4);
+                (*currentOffset)+=4;
+                
+                for(int i = 0; i < valueCount; i++)
                 {
                     uint64_t value;
                     memcpy(&value, &inputString[(*currentOffset)], sizeof(value));
                     (*currentOffset)+=sizeof(value);
                     table->set64.insert(value);
                 }
-                (*currentOffset)++;
             }
             
             while(inputString[(*currentOffset)] != Tui_binary_type_END_MARKER)

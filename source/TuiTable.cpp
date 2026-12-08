@@ -738,50 +738,66 @@ void TuiTable::serializeBinaryToBuffer(std::string& buffer, int* currentOffset)
     
     if(!set8.empty())
     {
-        resizeBufferIfNeeded(buffer, currentOffset, 2 + sizeof(uint8_t) * (int)set8.size());
+        uint32_t valueCount = set8.size();
+        resizeBufferIfNeeded(buffer, currentOffset, 5 + sizeof(uint8_t) * valueCount);
         buffer[(*currentOffset)++] = Tui_binary_type_NUMBER_8_SET;
+        
+        memcpy(&buffer[(*currentOffset)], &valueCount, 4);
+        *currentOffset += 4;
+        
         for(const uint8_t& v : set8)
         {
             memcpy(&buffer[(*currentOffset)], &v, sizeof(uint8_t));
             *currentOffset += sizeof(uint8_t);
         }
-        buffer[(*currentOffset)++] = Tui_binary_type_END_MARKER;
     }
     
     if(!set16.empty())
     {
-        resizeBufferIfNeeded(buffer, currentOffset, 2 + sizeof(uint16_t) * (int)set16.size());
+        uint32_t valueCount = set16.size();
+        resizeBufferIfNeeded(buffer, currentOffset, 5 + sizeof(uint16_t) * valueCount);
         buffer[(*currentOffset)++] = Tui_binary_type_NUMBER_16_SET;
+        
+        memcpy(&buffer[(*currentOffset)], &valueCount, 4);
+        *currentOffset += 4;
+        
         for(const uint16_t& v : set16)
         {
             memcpy(&buffer[(*currentOffset)], &v, sizeof(uint16_t));
             *currentOffset += sizeof(uint16_t);
         }
-        buffer[(*currentOffset)++] = Tui_binary_type_END_MARKER;
     }
     
     if(!set32.empty())
     {
-        resizeBufferIfNeeded(buffer, currentOffset, 2 + sizeof(uint32_t) * (int)set32.size());
+        uint32_t valueCount = set32.size();
+        resizeBufferIfNeeded(buffer, currentOffset, 5 + sizeof(uint32_t) * valueCount);
         buffer[(*currentOffset)++] = Tui_binary_type_NUMBER_32_SET;
+        
+        memcpy(&buffer[(*currentOffset)], &valueCount, 4);
+        *currentOffset += 4;
+        
         for(const uint32_t& v : set32)
         {
             memcpy(&buffer[(*currentOffset)], &v, sizeof(uint32_t));
             *currentOffset += sizeof(uint32_t);
         }
-        buffer[(*currentOffset)++] = Tui_binary_type_END_MARKER;
     }
     
     if(!set64.empty())
     {
-        resizeBufferIfNeeded(buffer, currentOffset, 2 + sizeof(uint64_t) * (int)set64.size());
+        uint32_t valueCount = set64.size();
+        resizeBufferIfNeeded(buffer, currentOffset, 5 + sizeof(uint64_t) * valueCount);
         buffer[(*currentOffset)++] = Tui_binary_type_NUMBER_64_SET;
+        
+        memcpy(&buffer[(*currentOffset)], &valueCount, 4);
+        *currentOffset += 4;
+        
         for(const uint64_t& v : set64)
         {
             memcpy(&buffer[(*currentOffset)], &v, sizeof(uint64_t));
             *currentOffset += sizeof(uint64_t);
         }
-        buffer[(*currentOffset)++] = Tui_binary_type_END_MARKER;
     }
     
     for(tui::ref object : arrayObjects)
